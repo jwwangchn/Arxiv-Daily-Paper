@@ -124,7 +124,9 @@ PYTHONPATH=scripts pytest tests/ -v --cov=scripts --cov-report=term-missing
 ### 部署 Worker
 
 ```bash
-cd worker && npx wrangler deploy
+npm ci --prefix worker
+./worker/node_modules/.bin/wrangler d1 execute arxiv-daily-db --remote --file migrations/0002_create_date_index.sql --config wrangler.toml
+./worker/node_modules/.bin/wrangler deploy --config wrangler.toml
 ```
 
 ## GitHub 配置
@@ -136,6 +138,7 @@ cd worker && npx wrangler deploy
 | `DEEPSEEK_API_KEY` | DeepSeek API key |
 | `ARXIV_DAILY_WORKER_URL` | Worker URL，如 `https://arxiv-daily-api.jwwangchn.workers.dev` |
 | `ARXIV_DAILY_WORKER_TOKEN` | Worker API 认证 token |
+| `CLOUDFLARE_API_TOKEN` | 本地 Wrangler 部署 Worker / D1 migration 的 Cloudflare API token |
 
 ### GitHub Pages
 
